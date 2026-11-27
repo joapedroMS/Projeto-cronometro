@@ -29,3 +29,41 @@ tempo = "00:00:00"
 rodar = False
 contador = -5
 tempo_limite = None
+
+#definindo o tempo limite
+def definir_tempo():
+    global tempo_limite
+
+    #criando uma nova janela para definicao de tempo
+    janela_tempo = Toplevel(janela)
+    janela_tempo.title("Definir tempo")
+    janela_tempo.geometry("350x200")
+    janela_tempo.configure(bg=cor1)
+    janela_tempo.resizable(width=FALSE, height=FALSE)
+
+    #titulo
+    titulo = Label(janela_tempo, text="Defina o tempo limite",
+                   font=('Arial', 14, 'bold'), bg=cor1, fg=cor2)
+    titulo.pack(pady=20)
+
+    #campos de entrada
+    frame_tempo = Frame(janela_tempo, bg=cor1)
+    frame_tempo.pack()
+
+    entrada_horas = Entry(frame_tempo, width=3, font=('Arial', 22),
+                          justify='center')
+    entrada_horas.pack(side=LEFT)
+
+    Label(frame_tempo, text=":", font=('Arial', 22, 'bold'),
+          bg=cor1, fg=cor2).pack(side=LEFT)
+
+    entrada_minutos = Entry(frame_tempo, width=3, font=('Arial', 22),
+                            justify='center')
+    entrada_minutos.pack(side=LEFT)
+
+    Label(frame_tempo, text=":", font=('Arial', 22, 'bold'),
+          bg=cor1, fg=cor2).pack(side=LEFT)
+
+    entrada_segundos = Entry(frame_tempo, width=3, font=('Arial', 22),
+                             justify='center')
+    entrada_segundos.pack(side=LEFT)
