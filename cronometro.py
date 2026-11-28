@@ -1,6 +1,7 @@
+
 from tkinter import *
 import tkinter
-from tkinter import  messagebox
+from tkinter import messagebox
 
 #--cores
 cor1 = "#0a0a0a"  # black / preta
@@ -30,11 +31,11 @@ rodar = False
 contador = -5
 tempo_limite = None
 
-#definindo o tempo limite
+#função para definir o tempo limite
 def definir_tempo():
     global tempo_limite
 
-    #criando uma nova janela para definicao de tempo
+    #criando uma nova janela
     janela_tempo = Toplevel(janela)
     janela_tempo.title("Definir tempo")
     janela_tempo.geometry("350x200")
@@ -67,3 +68,38 @@ def definir_tempo():
     entrada_segundos = Entry(frame_tempo, width=3, font=('Arial', 22),
                              justify='center')
     entrada_segundos.pack(side=LEFT)
+
+    #função para salvar o tempo
+    def salvar_tempo():
+        global tempo_limite
+
+        try:
+            horas = int(entrada_horas.get() or 0)
+            minutos = int(entrada_minutos.get() or 0)
+            segundos = int(entrada_segundos.get() or 0)
+
+            if horas < 0 or minutos < 0 or minutos > 59 or segundos < 0 or segundos > 59:
+                messagebox.showerror("Erro", "Digite um tempo válido!")
+                return
+
+            if horas == 0 and minutos == 0 and segundos == 0:
+                messagebox.showerror("Erro", "Defina um tempo maior que zero!")
+                return
+
+            tempo_limite = horas * 3600 + minutos * 60 + segundos
+
+            label_limite['text'] = "Limite: {:02d}:{:02d}:{:02d}".format(horas, minutos, segundos)
+
+            janela_tempo.destroy()
+
+        except ValueError:
+            messagebox.showerror("Erro", "Digite apenas números!")
+
+    #botão salvar
+    botao_salvar = Button(janela_tempo, text="Salvar", command=salvar_tempo,
+                          width=12, height=1, bg=cor3, fg=cor2,
+                          font=('Arial', 11, 'bold'))
+    botao_salvar.pack(pady=20)
+
+    entrada_horas.focus()
+
