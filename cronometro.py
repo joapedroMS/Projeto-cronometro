@@ -129,7 +129,7 @@ def iniciar():
 
             if (s >= limitador):
                 contador = 0
-                s = 0  #CORREÇÃO: reinicia os segundos junto com o contador
+                s = 0  #reinicia os segundos junto com o contador
                 m += 1
 
             s = str(0)+str(s)
@@ -148,7 +148,7 @@ def iniciar():
             if tempo_limite is not None and tempo_atual >= tempo_limite:
                 rodar = False
 
-                #NOVIDADE: mensagem quando atingir o tempo definido
+                #Mensagem quando atingir o tempo definido
                 messagebox.showinfo("Tempo concluído!",
                                     "Parabéns! O tempo definido foi atingido.",
                                     parent=janela)
@@ -156,3 +156,28 @@ def iniciar():
 
         label_tempo.after(1000,iniciar)
         contador += 1
+
+#função para dar inicio
+def start():
+    global rodar
+    rodar = True
+    iniciar()
+
+
+#função para pausar
+def pausar():
+    global rodar
+    rodar = False
+
+
+#função para reiniciar
+def reiniciar():
+    global contador
+    global tempo
+
+    #reiniciando o contador
+    contador = 0
+
+    #reiniciando o tempo
+    tempo = "00:00:00"
+    label_tempo['text'] = tempo
