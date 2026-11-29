@@ -103,3 +103,56 @@ def definir_tempo():
 
     entrada_horas.focus()
 
+def iniciar():
+    global tempo
+    global contador
+    global limitador
+    global rodar
+    global tempo_limite
+
+    if rodar:
+        #antes do cronometro começar
+        if contador <= -1:
+            inicio = 'Comecando em ' + str(contador)
+            label_tempo['text'] = inicio
+            label_tempo['font'] = 'Arial 18'
+
+        #rodando o cronometro
+        else:
+            label_tempo['font'] = 'Times 90 bold'
+
+            temporario = str(tempo)
+            h,m,s = map(int,temporario.split(":"))
+            h = int(h)
+            m = int(m)
+            s = int(contador)
+
+            if (s >= limitador):
+                contador = 0
+                s = 0  #CORREÇÃO: reinicia os segundos junto com o contador
+                m += 1
+
+            s = str(0)+str(s)
+            m = str(0)+str(m)
+            h = str(0)+str(h)
+
+            #atualizando os valores
+            temporario = str(h[-2:]) + ":" + str(m[-2:]) + ":" + str(s[-2:])
+            label_tempo['text'] = temporario
+            tempo = temporario
+
+            #verificando se chegou ao tempo definido
+            h, m, s = map(int, tempo.split(":"))
+            tempo_atual = h * 3600 + m * 60 + s
+
+            if tempo_limite is not None and tempo_atual >= tempo_limite:
+                rodar = False
+
+                #NOVIDADE: mensagem quando atingir o tempo definido
+                messagebox.showinfo("Tempo concluído!",
+                                    "Parabéns! O tempo definido foi atingido.",
+                                    parent=janela)
+                return
+
+        label_tempo.after(1000,iniciar)
+        contador += 1
