@@ -37,12 +37,6 @@ Projeto baseado em um vídeo da playlist [Python na Prática | Projetos Python](
 
 O projeto não usa bibliotecas externas, por isso não precisa de `requirements.txt`.
 
-No Linux (Debian/Ubuntu), caso o Tkinter não esteja instalado:
-
-```bash
-sudo apt install python3-tk
-```
-
 ### Passos
 
 ```bash
