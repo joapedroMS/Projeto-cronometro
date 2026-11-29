@@ -13,7 +13,7 @@ cor6 = "#3080f0"  # blue / azul
 
 #layout janela
 janela = Tk()
-janela.title("Cronometro")
+janela.title("Cronômetro e Temporizador")
 janela.geometry('600x450')
 janela.configure(bg=cor1)
 janela.resizable(width=FALSE, height=FALSE)
@@ -194,3 +194,34 @@ label_tempo.place(relx=0.5, y=150, anchor='center')
 label_limite = Label(janela, text="Limite: Não definido",
                      font=('Arial', 14), bg=cor1, fg=cor5)
 label_limite.place(x=30, y=290)
+
+#criando botoes-----
+#botão iniciar - verde
+botao_iniciar = Button(janela, command=start, text='Iniciar',
+                       width=14, height=2, bg=cor3, fg=cor2,
+                       font=('Ivy', 12, 'bold'), relief='raised',
+                       overrelief='ridge')
+botao_iniciar.place(x=30, y=350)
+
+#botão pausar - azul
+botao_pausar = Button(janela, command=pausar, text='Pausar',
+                      width=14, height=2, bg=cor6, fg=cor2,
+                      font=('Ivy', 12, 'bold'), relief='raised',
+                      overrelief='ridge')
+botao_pausar.place(x=215, y=350)
+
+#botão reiniciar - vermelho
+botao_reiniciar = Button(janela, command=reiniciar, text='Reiniciar',
+                         width=14, height=2, bg=cor4, fg=cor2,
+                         font=('Ivy', 12, 'bold'), relief='raised',
+                         overrelief='ridge')
+botao_reiniciar.place(x=400, y=350)
+
+#botao para definir o tempo
+botao_definir = Button(janela, command=definir_tempo,
+                       text='Definir tempo', width=15, height=2,
+                       bg=cor6, fg=cor2, font=('Ivy', 11, 'bold'),
+                       relief='raised', overrelief='ridge')
+botao_definir.place(x=420, y=15)
+
+janela.mainloop()
