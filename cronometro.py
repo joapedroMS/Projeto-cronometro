@@ -181,3 +181,16 @@ def reiniciar():
     #reiniciando o tempo
     tempo = "00:00:00"
     label_tempo['text'] = tempo
+
+# criando labels
+label_app = Label(janela, text='Cronômetro e Temporizador',
+                  font=('Arial', 18, 'bold'), bg=cor1, fg=cor2)
+label_app.place(x=30, y=20)
+
+label_tempo = Label(janela, text=tempo,
+                    font=('Times', 90, 'bold'), bg=cor1, fg=cor3)
+label_tempo.place(relx=0.5, y=150, anchor='center')
+
+label_limite = Label(janela, text="Limite: Não definido",
+                     font=('Arial', 14), bg=cor1, fg=cor5)
+label_limite.place(x=30, y=290)
