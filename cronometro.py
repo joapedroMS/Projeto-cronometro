@@ -106,55 +106,40 @@ def definir_tempo():
 def iniciar():
     global tempo
     global contador
-    global limitador
     global rodar
     global tempo_limite
 
     if rodar:
-        #antes do cronometro começar
-        if contador <= -1:
-            inicio = 'Comecando em ' + str(contador)
+        if contador < 0:
+            inicio = 'Começando em ' + str(abs(contador))
             label_tempo['text'] = inicio
             label_tempo['font'] = 'Arial 18'
 
-        #rodando o cronometro
         else:
             label_tempo['font'] = 'Times 90 bold'
 
-            temporario = str(tempo)
-            h,m,s = map(int,temporario.split(":"))
-            h = int(h)
-            m = int(m)
-            s = int(contador)
+            horas = contador // 3600
+            minutos = (contador % 3600) // 60
+            segundos = contador % 60
 
-            if (s >= limitador):
-                contador = 0
-                s = 0  #reinicia os segundos junto com o contador
-                m += 1
+            temporario = "{:02d}:{:02d}:{:02d}".format(
+                horas, minutos, segundos
+            )
 
-            s = str(0)+str(s)
-            m = str(0)+str(m)
-            h = str(0)+str(h)
-
-            #atualizando os valores
-            temporario = str(h[-2:]) + ":" + str(m[-2:]) + ":" + str(s[-2:])
             label_tempo['text'] = temporario
             tempo = temporario
 
-            #verificando se chegou ao tempo definido
-            h, m, s = map(int, tempo.split(":"))
-            tempo_atual = h * 3600 + m * 60 + s
-
-            if tempo_limite is not None and tempo_atual >= tempo_limite:
+            if tempo_limite is not None and contador >= tempo_limite:
                 rodar = False
 
-                #Mensagem quando atingir o tempo definido
-                messagebox.showinfo("Tempo concluído!",
-                                    "Parabéns! O tempo definido foi atingido.",
-                                    parent=janela)
+                messagebox.showinfo(
+                    "Tempo concluído!",
+                    "Parabéns! O tempo definido foi atingido.",
+                    parent=janela
+                )
                 return
 
-        label_tempo.after(1000,iniciar)
+        label_tempo.after(1000, iniciar)
         contador += 1
 
 #função para dar inicio
@@ -174,13 +159,26 @@ def pausar():
 def reiniciar():
     global contador
     global tempo
+    global rodar
+    global tempo_limite
+
+    #parando o cronometro
+    rodar = False
 
     #reiniciando o contador
-    contador = 0
+    contador = -5
 
     #reiniciando o tempo
     tempo = "00:00:00"
+
+    #apagando o tempo limite
+    tempo_limite = None
+
+    #atualizando os labels
     label_tempo['text'] = tempo
+    label_tempo['font'] = 'Times 90 bold'
+
+    label_limite['text'] = "Limite: Não definido"
 
 # criando labels
 label_app = Label(janela, text='Cronômetro e Temporizador',
